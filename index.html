@@ -2565,7 +2565,7 @@ const bandOf = t => { const h = parseInt(String(t).slice(0, 2), 10); return h < 
 const ROUTE_SET = new Set(ROUTE_NOS);
 const routeKey = no => String(no || '').replace(/[^0-9]/g, '');
 /* 카카오맵 버스: 강릉 시내버스 실시간 위치(노선별 도착·차량 위치) */
-const kakaoBusUrl = no => 'https://map.kakao.com/?map_type=TYPE_MAP&mode=bus&urlLevel=10&urlX=366857&urlY=939705&q=' + encodeURIComponent('강릉 ' + no + '번버스');
+const kakaoBusUrl = no => 'https://map.kakao.com/?q=' + encodeURIComponent('강릉 ' + no + '번버스');
 function liveBtn(no, cls){
   const k = routeKey(no);
   if (!k) return '';
@@ -4823,7 +4823,7 @@ function ensureMap(){
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18, attribution: '© OpenStreetMap'
   }).addTo(_map);
-  _map.setView([36.784, 126.452], 11);
+  _map.setView([37.752, 128.876], 11);
   setTimeout(() => { if (_map) _map.invalidateSize(); }, 120);
   return _map;
 }
