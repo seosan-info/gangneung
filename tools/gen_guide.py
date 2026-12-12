@@ -312,24 +312,14 @@ def routes_json_sections(rj) -> list:
         nst = sum(len(c.get("stops") or []) for c in cs)
         rows.append([r.get("no"), r.get("type"), r.get("first") if r.get("first") else f0,
                      r.get("last") if r.get("last") else t0, nst])
-    n_stop_all = sum(x[4] for x in rows)
-    if n_stop_all:
-        note = "노선 " + fmt(len(rs)) + "개와 정류장 " + fmt(n_stop_all) + "곳입니다."
-    else:
-        note = "노선 " + fmt(len(rs)) + "개입니다. 정류장 목록은 강릉 버스정보시스템에서 확인할 수 있습니다."
+    note = "노선 " + fmt(len(rs)) + "개와 정류장 " + fmt(sum(x[4] for x in rows)) + "곳입니다."
     if rj.get("updated"):
         note += f" 자료 기준 {rj['updated']}."
     if rj.get("source"):
         note += f" 출처: {rj['source']}."
-    if n_stop_all:
-        head = ["노선", "종류", "기점", "종점", "정류장"]
-        html = _table(head, rows)
-    else:
-        head = ["노선", "종류", "기점", "종점"]
-        html = _table(head, [r[:4] for r in rows])
-    # 노선별 정류장 순서 (정류장 자료가 있는 사이트만)
-    if not n_stop_all:
-        return [("시내버스 노선 목록", note, html)]
+    head = ["노선", "종류", "기점", "종점", "정류장"]
+    html = _table(head, rows)
+    # 노선별 정류장 순서
     det = ['<h3>노선별 정류장 순서</h3>']
     for r in rs:
         cs = [c for c in (r.get("cs") or []) if isinstance(c, dict)]
